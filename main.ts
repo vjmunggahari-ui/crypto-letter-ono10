@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const text = `Hey,
 
@@ -19,3 +19,7 @@ if (!existsSync("/output")) {
   mkdirSync("/output", { recursive: true });
 }
 writeFileSync("/output/entry.txt", text, "utf8");
+const readBack = readFileSync("/output/entry.txt", "utf8");
+if (readBack !== text) {
+  throw new Error("read-back self-check failed: /output/entry.txt does not exactly equal the entry text");
+}
